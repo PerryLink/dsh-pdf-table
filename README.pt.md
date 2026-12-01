@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pdf-table-hero-en-dark.webp">
-  <img src="docs/assets/dsh-pdf-table-hero-en-light.webp" width="100%" alt="dsh-pdf-table: converte a camada de texto de um PDF em linhas e colunas e exporta um CSV que se confere célula por célula; à direita, a tabela de exemplo 3x4 sobre eixos y/x com a célula &quot;South, East&quot; entre aspas destacada, e o recibo CSV (sha256 c5826d3772fb...)">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-light.webp" width="100%" alt="dsh-pdf-table: converte a camada de texto de um PDF em linhas e colunas e exporta um CSV que se confere célula por célula; à direita, a tabela de exemplo 3x4 sobre eixos y/x com a célula &quot;South, East&quot; entre aspas destacada, e o recibo CSV (sha256 c5826d3772fb...)">
 </picture>
 
 # dsh-pdf-table
@@ -39,8 +39,8 @@ dsh plugin --profile <profile> add dsh-pdf-table
 Em uma frase: lê a **camada de texto** de um PDF local, reconstrói a tabela a partir das coordenadas dos itens de texto e exporta um CSV com escape de aspas RFC 4180. Não faz OCR, não analisa layout, não reconstrói fontes nem bordas e não confere valores ou unidades por você — só transforma «texto disposto em linhas e colunas em uma página» em «um CSV que outra pessoa consegue conferir».
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pdf-table-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-pdf-table-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-pdf-table (fronteira de dois lados R0/R1 sobre um campo de coordenadas): no painel R0 somente leitura, os itens de report.pdf agrupam-se em linhas com y<=3pt, dividem-se em células com vãos de x>6pt e seus inícios agrupam-se com tolerância de 18pt nas colunas C1-C4; linhas curtas são preenchidas e uma linha de bloco único é descartada como prosa, gerando uma grade rows[y][x] 3x4. toCsv() aplica o escape RFC 4180, o texto cruza a fronteira de escrita R1 por safeExportPath (lista branca de nome + realpath) até $DSH_HOME/dsh-pdf-table/exports/ e volta com um recibo sha256">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-pdf-table (fronteira de dois lados R0/R1 sobre um campo de coordenadas): no painel R0 somente leitura, os itens de report.pdf agrupam-se em linhas com y<=3pt, dividem-se em células com vãos de x>6pt e seus inícios agrupam-se com tolerância de 18pt nas colunas C1-C4; linhas curtas são preenchidas e uma linha de bloco único é descartada como prosa, gerando uma grade rows[y][x] 3x4. toCsv() aplica o escape RFC 4180, o texto cruza a fronteira de escrita R1 por safeExportPath (lista branca de nome + realpath) até $DSH_HOME/dsh-pdf-table/exports/ e volta com um recibo sha256">
 </picture>
 
 - **Serve:** PDFs exportados do Word, Excel ou de geradores de relatório com camada de texto real; uma tabela por página, ou páginas com o mesmo layout de colunas; levar uma tabela para CSV para conciliação, carga ou arquivamento.
@@ -143,7 +143,7 @@ node samples/quickstart/run.mjs --check
 
 Saída real (captura: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); log: [`docs/assets/quickstart.log`](docs/assets/quickstart.log)):
 
-![dsh-pdf-table quickstart real terminal output](docs/assets/dsh-pdf-table-demo.gif)
+![dsh-pdf-table quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-demo.gif)
 
 *A versão animada da mesma execução.*
 
@@ -160,7 +160,7 @@ golden samples/quickstart/expected/result.json matches
 quickstart ok
 ```
 
-![Saída real do quickstart do dsh-pdf-table](docs/assets/quickstart.png)
+![Saída real do quickstart do dsh-pdf-table](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/quickstart.png)
 
 O CSV exportado é exatamente o campo `csv.text` do arquivo dourado `samples/quickstart/expected/result.json`:
 

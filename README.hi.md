@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pdf-table-hero-en-dark.webp">
-  <img src="docs/assets/dsh-pdf-table-hero-en-light.webp" width="100%" alt="dsh-pdf-table: PDF की टेक्स्ट-लेयर को पंक्तियों और स्तंभों में बदलकर ऐसा CSV निर्यात करता है जिसे सेल-दर-सेल जाँचा जा सके; दाईं ओर y/x अक्षों पर नमूना 3x4 तालिका, कोट में लिया &quot;South, East&quot; सेल और CSV रसीद (sha256 c5826d3772fb...) है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-light.webp" width="100%" alt="dsh-pdf-table: PDF की टेक्स्ट-लेयर को पंक्तियों और स्तंभों में बदलकर ऐसा CSV निर्यात करता है जिसे सेल-दर-सेल जाँचा जा सके; दाईं ओर y/x अक्षों पर नमूना 3x4 तालिका, कोट में लिया &quot;South, East&quot; सेल और CSV रसीद (sha256 c5826d3772fb...) है">
 </picture>
 
 # dsh-pdf-table
@@ -39,8 +39,8 @@ dsh plugin --profile <profile> add dsh-pdf-table
 एक वाक्य में: यह स्थानीय PDF की **टेक्स्ट-लेयर** पढ़ता है, टेक्स्ट आइटम के निर्देशांकों से तालिका को फिर से पंक्तियों और स्तंभों में बनाता है, और RFC 4180 कोट-एस्केपिंग वाला CSV निर्यात करता है। यह OCR नहीं करता, लेआउट विश्लेषण नहीं करता, फ़ॉन्ट या बॉर्डर नहीं बनाता और आपके लिए राशि या इकाई की जाँच नहीं करता — यह केवल «एक पृष्ठ पर पंक्तियों-स्तंभों में रखे टेक्स्ट» को «ऐसे CSV» में बदलता है जिसे कोई दूसरा व्यक्ति जाँच सके।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-pdf-table-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-pdf-table-flow-v5-light.svg" width="100%" alt="dsh-pdf-table संरचना (निर्देशांक-क्षेत्र पर R0/R1 दो-पक्षीय सीमा): R0 केवल-पढ़ने वाले पैनल में report.pdf के टेक्स्ट आइटम y<=3pt पर पंक्तियों में समूहित होते हैं, x>6pt के अंतर पर सेल बनते हैं और उनके आरंभ 18pt सहनशीलता पर C1-C4 स्तंभों में समूहित होते हैं; छोटी पंक्तियाँ खाली स्ट्रिंग से भरती हैं और एक-ब्लॉक पंक्ति गद्य मानकर छोड़ दी जाती है, जिससे 3x4 का rows[y][x] ग्रिड बनता है। toCsv() RFC 4180 कोट एस्केप लगाता है, टेक्स्ट R1 लेखन-सीमा पार करके safeExportPath (फ़ाइलनाम श्वेतसूची + realpath) से $DSH_HOME/dsh-pdf-table/exports/ तक जाता है और sha256 रसीद लौटाता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-flow-v5-light.svg" width="100%" alt="dsh-pdf-table संरचना (निर्देशांक-क्षेत्र पर R0/R1 दो-पक्षीय सीमा): R0 केवल-पढ़ने वाले पैनल में report.pdf के टेक्स्ट आइटम y<=3pt पर पंक्तियों में समूहित होते हैं, x>6pt के अंतर पर सेल बनते हैं और उनके आरंभ 18pt सहनशीलता पर C1-C4 स्तंभों में समूहित होते हैं; छोटी पंक्तियाँ खाली स्ट्रिंग से भरती हैं और एक-ब्लॉक पंक्ति गद्य मानकर छोड़ दी जाती है, जिससे 3x4 का rows[y][x] ग्रिड बनता है। toCsv() RFC 4180 कोट एस्केप लगाता है, टेक्स्ट R1 लेखन-सीमा पार करके safeExportPath (फ़ाइलनाम श्वेतसूची + realpath) से $DSH_HOME/dsh-pdf-table/exports/ तक जाता है और sha256 रसीद लौटाता है">
 </picture>
 
 - **उपयुक्त:** Word, Excel या रिपोर्ट जनरेटर से निकले वे PDF जिनमें वास्तविक टेक्स्ट-लेयर हो; प्रति पृष्ठ एक तालिका, या वे पृष्ठ जिनका स्तंभ ढाँचा एक जैसा हो; तालिका को CSV में ले जाकर मिलान, लोड या अभिलेखन करना।
@@ -143,7 +143,7 @@ node samples/quickstart/run.mjs --check
 
 वास्तविक आउटपुट (स्क्रीनशॉट: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); लॉग: [`docs/assets/quickstart.log`](docs/assets/quickstart.log)):
 
-![dsh-pdf-table quickstart real terminal output](docs/assets/dsh-pdf-table-demo.gif)
+![dsh-pdf-table quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 
@@ -160,7 +160,7 @@ golden samples/quickstart/expected/result.json matches
 quickstart ok
 ```
 
-![dsh-pdf-table quickstart का वास्तविक आउटपुट](docs/assets/quickstart.png)
+![dsh-pdf-table quickstart का वास्तविक आउटपुट](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/quickstart.png)
 
 निर्यात किया गया CSV ठीक गोल्डन फ़ाइल `samples/quickstart/expected/result.json` का `csv.text` फ़ील्ड है:
 
