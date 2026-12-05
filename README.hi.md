@@ -11,8 +11,6 @@
 
 DeepSeek Harness के लिए पूरी तरह स्थानीय PDF तालिका निष्कर्षक: `pdf_inspect` टेक्स्ट-लेयर जाँचता है, `pdf_tables` निर्देशांकों से पंक्तियाँ और स्तंभ बनाता है, और `pdf_to_csv` कोट्स वाला CSV लिखता है — कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं, और OCR भी नहीं।
 
-अंतिम सत्यापन: DeepSeek Harness.
-
 अंतिम सत्यापन: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
