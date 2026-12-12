@@ -1,6 +1,6 @@
 {
   "name": "dsh-pdf-table",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Extract text-layer tables from a PDF and export CSV; no OCR, scanned PDFs are not supported.",
   "type": "module",
   "main": "./lib/plugin/index.js",
@@ -91,8 +91,8 @@
     "pdfjs-dist": "5.4.394"
   },
   "devDependencies": {
-    "@deepseek-ai/cordis": "4.2.0-alpha.3",
-    "@deepseek-ai/dsh-tools": "0.2.3-alpha.4",
+    "@deepseek-ai/cordis": "4.2.0-alpha.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-alpha.1",
     "@types/node": "^24.0.0",
     "pdf-lib": "1.17.1",
     "typescript": "7.0.2"

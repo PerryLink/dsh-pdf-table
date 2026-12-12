@@ -11,7 +11,7 @@
 
 面向 DeepSeek Harness 的纯本地 PDF 表格抽取工具：`pdf_inspect` 看有没有文本层，`pdf_tables` 按坐标还原行列，`pdf_to_csv` 落成带引号转义的 CSV——不联网、不调用模型、不上传；扫描件不做 OCR。
 
-最近一次核验：DeepSeek Harness `dsh-v0.2.3-alpha.4`（2026-12-05）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-alpha.1`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
@@ -335,7 +335,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.3`，32 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过）。
+当前版本 `0.2.4`，32 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过）。
 
 | 路径 | 内容 |
 |---|---|

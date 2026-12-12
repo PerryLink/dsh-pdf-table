@@ -11,7 +11,7 @@
 
 Extrator de tabelas de PDF totalmente local para o DeepSeek Harness: `pdf_inspect` verifica se existe camada de texto, `pdf_tables` reconstrói linhas e colunas a partir das coordenadas e `pdf_to_csv` grava um CSV com aspas — sem rede, sem chamada ao modelo, sem upload e sem OCR.
 
-Última verificação: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
