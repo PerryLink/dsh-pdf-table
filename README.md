@@ -141,9 +141,9 @@ node samples/quickstart/run.mjs --check
 
 真实输出（截图见 [`docs/assets/quickstart.png`](docs/assets/quickstart.png)，原始日志见 [`docs/assets/quickstart.log`](docs/assets/quickstart.log)）：
 
-![dsh-pdf-table quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-demo.gif)
+![dsh-pdf-table quickstart illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-demo.gif)
 
-*同一段真实运行的动图版本。*
+*同一段命令输出的示意动图版本（Illustrative mockup）。*
 
 ```text
 dsh-pdf-table quickstart - synthetic text-layer PDF (no OCR, not customer data)
@@ -335,7 +335,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.6`，32 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过）。
+当前版本 `0.2.7`，32 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过）。
 
 | 路径 | 内容 |
 |---|---|
@@ -346,7 +346,7 @@ node scripts/gate.mjs
 | `src/plugin/tools.ts` | `pdf_inspect` / `pdf_tables` / `pdf_to_csv` 三个工具面 |
 | `test/*.test.mjs` | 32 项 `node --test`（CSV、PDF、路径、插件冒烟、quickstart） |
 | `samples/quickstart/` | 合成 PDF、金标 `expected/result.json` 与复跑脚本 |
-| `docs/assets/` | 配图与真实终端输出（`quickstart.png` / `quickstart.log`） |
+| `docs/assets/` | 配图与终端输出示意渲染（`quickstart.png` / `quickstart.log`） |
 
 开头 hero 与「它是什么」里的结构图都由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：hero 用 Pillow 画成 `docs/assets/dsh-pdf-table-hero-{zh,en}-{light,dark}.webp`（1440×576），结构图用手写 SVG 画成 `docs/assets/dsh-pdf-table-flow-v5-{light,dark}.svg`（1100×660，图内只放命令 token，五语共用）；可重复执行：`python scripts/gen-readme-assets.py`（缺字体即报错退出，文字放不进盒子也会中止）。`docs/assets/quickstart.png` 是真实运行截图，配合 `docs/assets/quickstart.log` 保留；旧的 `docs/assets/dsh-pdf-table-flow.svg` 与 `dsh-pdf-table-flow-{light,dark}.svg` 保留不删（避免外链 404），README 已改用 hero + flow-v5。
 

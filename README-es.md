@@ -143,7 +143,9 @@ node samples/quickstart/run.mjs --check
 
 Salida real (captura: [`docs/assets/quickstart.png`](docs/assets/quickstart.png); registro: [`docs/assets/quickstart.log`](docs/assets/quickstart.log)):
 
-![dsh-pdf-table quickstart real terminal output](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-demo.gif)
+![dsh-pdf-table quickstart illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-demo.gif)
+
+*Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
 
 *La versión animada de la misma ejecución.*
 
