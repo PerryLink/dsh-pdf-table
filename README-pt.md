@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-light.webp" width="100%" alt="dsh-pdf-table: converte a camada de texto de um PDF em linhas e colunas e exporta um CSV que se confere célula por célula; à direita, a tabela de exemplo 3x4 sobre eixos y/x com a célula &quot;South, East&quot; entre aspas destacada, e o recibo CSV (sha256 c5826d3772fb...)">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado de dsh-pdf-table: a chamada pdf_tables expandida na interface web do DeepSeek Harness, com os argumentos de entrada e o relatório de saída real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): renderização da interface web do resultado de <code>pdf_tables</code>, no mesmo turno das chamadas reais a <code>pdf_inspect</code> e <code>pdf_to_csv</code> — o caminho do PDF de amostra como entrada e a saída real da ferramenta «PDF tables: 1 page(s), 3 table row(s)» no cartão expandido; o resumo final traz a tabela real de 3 linhas × 4 colunas (cabeçalho Region | Q1 "units" | Q2 | Q3, linhas North 120/135/150 e South, East 90/110/130) e o recibo CSV (3 linhas, 71 bytes, sha256 <code>c5826d3772fb…</code>). A sessão é um fixture construído a partir das saídas reais da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-pdf-table
 
@@ -339,7 +338,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Versão atual `0.2.1`, 32 testes passando (`node --test test/*.test.mjs`). Portão de publicação: `node scripts/gate.mjs` (lint de metadados + todas as linhas públicas de aceitação).
+Versão atual `0.2.9`, 32 testes passando (`node --test test/*.test.mjs`). Portão de publicação: `node scripts/gate.mjs` (lint de metadados + todas as linhas públicas de aceitação).
 
 | Caminho | Conteúdo |
 |---|---|
@@ -351,6 +350,8 @@ Versão atual `0.2.1`, 32 testes passando (`node --test test/*.test.mjs`). Port�
 | `test/*.test.mjs` | 32 casos de `node --test` (CSV, PDF, caminhos, fumaça do plugin, quickstart) |
 | `samples/quickstart/` | PDF sintético, dourado `expected/result.json` e script de repetição |
 | `docs/assets/` | Diagramas e a saída real de terminal (`quickstart.png` / `quickstart.log`) |
+
+O hero do README é agora uma **captura real do cartão de resultado da ferramenta**, `docs/assets/dsh-pdf-table-tool-card-2026-12-13.png`: a saída real da ferramenta sobre a amostra incluída em `samples/quickstart` foi transformada por `make-session.mjs` numa sessão fixture v4 validada pelo host, renderizada pela interface web do DSH v0.3.0-rc.1 num `DSH_HOME` isolado e capturada com Playwright (2026-12-13; pipeline de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Os banners hero antigos gerados, o diagrama de fluxo e as imagens de demonstração permanecem em `docs/assets/` para ligações externas.
 
 O hero de abertura e o diagrama de estrutura de «O que é» são gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): o hero é desenhado com Pillow em `docs/assets/dsh-pdf-table-hero-{zh,en}-{light,dark}.webp` (1440×576) e o diagrama é SVG escrito à mão em `docs/assets/dsh-pdf-table-flow-v5-{light,dark}.svg` (1100×660, só tokens de comando, compartilhado pelos cinco idiomas). Reproduzível com `python scripts/gen-readme-assets.py` (aborta se faltar uma fonte ou se um rótulo não couber na caixa). `docs/assets/quickstart.png` é uma captura real mantida junto de `docs/assets/quickstart.log`; o antigo `docs/assets/dsh-pdf-table-flow.svg` e seu par claro/escuro ficam para que links antigos não deem 404, enquanto o README usa o hero e o flow-v5.
 

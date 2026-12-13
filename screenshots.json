@@ -19,5 +19,37 @@
     "alt": "dsh-pdf-table workflow diagram",
     "caption": "Illustrative mockup: Pipeline diagram: local PDF text layer to local CSV; schematic, not test evidence.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-pdf-table-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-pdf-table real tool-result card: the pdf_tables call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the pdf_tables tool result from a fixture session built with the plugin's real output — the shipped quickstart workflow (pdf_inspect → pdf_tables → pdf_to_csv) over the synthetic text-layer PDF: 1 page / 138 text chars, a 3-row × 4-column table (Region, Q1 \"units\", Q2, Q3; North 120/135/150; South, East 90/110/130), and a 3-row / 71-byte quoted CSV with sha256 c5826d3772fb…. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:08:09.296Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-n/toolview-pdf-table-20261213/session.v4.jsonl",
+    "session_id": "toolview-pdf-table-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-n/scripts/capture-real-n.mjs <token-url-file> fixtures-n/plan-pdf-table.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"pdf_tables\"]",
+      "card_state_ok": "[data-tool=\"pdf_tables\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"pdf_tables\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (pdf_inspect → pdf_tables → pdf_to_csv, the repo's shipped quickstart workflow on samples/quickstart/input/table-demo.pdf); the capture expands all three cards and asserts the [data-tool=\"pdf_tables\"] one",
+      "target card data-state == \"ok\" (data-variant \"others\")",
+      "target card innerText contains \"pdf_tables\" and the tool's real render() text \"PDF tables: 1 page(s), 3 table row(s)\"",
+      "input section shows the real argument {\"path\": \"/mnt/d/Projects/dsh/plugins/dsh-pdf-table/samples/quickstart/input/table-demo.pdf\"}",
+      "the expanded pdf_inspect card shows the real output \"PDF 1 page(s), 138 text chars, text layer yes\"",
+      "the expanded pdf_to_csv card shows the real output \"CSV 3 row(s) -> …/exports/table-demo.csv\"",
+      "the final assistant summary states the real quickstart numbers: 1 page / 138 text chars / text layer yes, a 3-row × 4-column table (Region | Q1 \"units\" | Q2 | Q3; North 120/135/150; South, East 90/110/130), and a 3-row / 71-byte CSV with sha256 c5826d3772fb…",
+      "zero page errors; viewport 1440x900; PNG ≤ 400 KB"
+    ],
+    "image_sha256": "31a86dd894a4b846c003e6862626501ef62aa9038d033acc1c23d523093e22d2",
+    "image_bytes": 124363
   }
 ]

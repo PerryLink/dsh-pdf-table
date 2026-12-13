@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-light.webp" width="100%" alt="dsh-pdf-table: convierte la capa de texto de un PDF en filas y columnas y exporta un CSV que se puede revisar celda por celda; a la derecha, la tabla de ejemplo 3x4 sobre ejes y/x con la celda &quot;South, East&quot; entrecomillada marcada, y el recibo CSV (sha256 c5826d3772fb...)">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-pdf-table: la llamada pdf_tables expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el informe de salida real">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>pdf_tables</code>, en el mismo turno que las llamadas reales a <code>pdf_inspect</code> y <code>pdf_to_csv</code> — la ruta del PDF de muestra como entrada y la salida real de la herramienta «PDF tables: 1 page(s), 3 table row(s)» en la tarjeta expandida; el resumen final recoge la tabla real de 3 filas × 4 columnas (cabecera Region | Q1 "units" | Q2 | Q3, filas North 120/135/150 y South, East 90/110/130) y el recibo CSV (3 filas, 71 bytes, sha256 <code>c5826d3772fb…</code>). La sesión es un fixture construido a partir de las salidas reales de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-pdf-table
 
@@ -339,7 +338,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Versión actual `0.2.1`, 32 pruebas en verde (`node --test test/*.test.mjs`). Puerta de publicación: `node scripts/gate.mjs` (lint de metadatos + todas las filas públicas de aceptación).
+Versión actual `0.2.9`, 32 pruebas en verde (`node --test test/*.test.mjs`). Puerta de publicación: `node scripts/gate.mjs` (lint de metadatos + todas las filas públicas de aceptación).
 
 | Ruta | Contenido |
 |---|---|
@@ -351,6 +350,8 @@ Versión actual `0.2.1`, 32 pruebas en verde (`node --test test/*.test.mjs`). Pu
 | `test/*.test.mjs` | 32 casos de `node --test` (CSV, PDF, rutas, humo del plugin, quickstart) |
 | `samples/quickstart/` | PDF sintético, dorado `expected/result.json` y script de repetición |
 | `docs/assets/` | Diagramas y la salida real de terminal (`quickstart.png` / `quickstart.log`) |
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-pdf-table-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 El hero de apertura y el diagrama de estructura de «Qué es» los genera [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py): el hero se dibuja con Pillow en `docs/assets/dsh-pdf-table-hero-{zh,en}-{light,dark}.webp` (1440×576) y el diagrama es SVG escrito a mano en `docs/assets/dsh-pdf-table-flow-v5-{light,dark}.svg` (1100×660, solo tokens de comando, compartido por los cinco idiomas). Reproducible con `python scripts/gen-readme-assets.py` (aborta si falta una fuente o si una etiqueta no cabe en su caja). `docs/assets/quickstart.png` es una captura real que se conserva junto a `docs/assets/quickstart.log`; el antiguo `docs/assets/dsh-pdf-table-flow.svg` y su par claro/oscuro se mantienen para que los enlaces viejos no den 404, mientras el README usa el hero y flow-v5.
 

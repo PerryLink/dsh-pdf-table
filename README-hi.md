@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-en-light.webp" width="100%" alt="dsh-pdf-table: PDF की टेक्स्ट-लेयर को पंक्तियों और स्तंभों में बदलकर ऐसा CSV निर्यात करता है जिसे सेल-दर-सेल जाँचा जा सके; दाईं ओर y/x अक्षों पर नमूना 3x4 तालिका, कोट में लिया &quot;South, East&quot; सेल और CSV रसीद (sha256 c5826d3772fb...) है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-tool-card-2026-12-13.png" width="100%" alt="dsh-pdf-table का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में pdf_tables कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और टूल की वास्तविक आउटपुट रिपोर्ट">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>pdf_tables</code> टूल-परिणाम का Web UI रेंडर, उसी टर्न में <code>pdf_inspect</code> और <code>pdf_to_csv</code> की वास्तविक कॉल के साथ — इनपुट में नमूना PDF का पाथ और खुले कार्ड पर टूल की वास्तविक आउटपुट "PDF tables: 1 page(s), 3 table row(s)"; अंतिम सारांश में वास्तविक 3 पंक्ति × 4 कॉलम तालिका (शीर्षक Region | Q1 "units" | Q2 | Q3, पंक्तियाँ North 120/135/150 और South, East 90/110/130) तथा CSV रसीद (3 पंक्तियाँ, 71 बाइट, sha256 <code>c5826d3772fb…</code>) है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-pdf-table
 
@@ -337,7 +336,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-वर्तमान संस्करण `0.2.1`, 32 परीक्षण पास (`node --test test/*.test.mjs`)। रिलीज़ गेट: `node scripts/gate.mjs` (मेटाडेटा lint + सभी सार्वजनिक स्वीकृति पंक्तियाँ)।
+वर्तमान संस्करण `0.2.9`, 32 परीक्षण पास (`node --test test/*.test.mjs`)। रिलीज़ गेट: `node scripts/gate.mjs` (मेटाडेटा lint + सभी सार्वजनिक स्वीकृति पंक्तियाँ)।
 
 | पथ | सामग्री |
 |---|---|
@@ -349,6 +348,8 @@ node scripts/gate.mjs
 | `test/*.test.mjs` | 32 `node --test` केस (CSV, PDF, पथ, प्लगइन स्मोक, quickstart) |
 | `samples/quickstart/` | कृत्रिम PDF, गोल्डन `expected/result.json` और दोबारा चलाने की स्क्रिप्ट |
 | `docs/assets/` | आरेख और वास्तविक टर्मिनल आउटपुट (`quickstart.png` / `quickstart.log`) |
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-pdf-table-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 शुरुआती हीरो और «यह क्या है» वाला संरचना-चित्र दोनों [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं: हीरो Pillow से `docs/assets/dsh-pdf-table-hero-{zh,en}-{light,dark}.webp` (1440×576) में बनता है, और संरचना-चित्र हाथ से लिखे SVG के रूप में `docs/assets/dsh-pdf-table-flow-v5-{light,dark}.svg` (1100×660, केवल कमांड टोकन, पाँचों भाषाओं के लिए साझा) में। दोबारा चलाने के लिए: `python scripts/gen-readme-assets.py` (फ़ॉन्ट न मिले या कोई लेबल अपने बॉक्स में न बैठे तो यह रुक जाता है)। `docs/assets/quickstart.png` वास्तविक रन का स्क्रीनशॉट है और `docs/assets/quickstart.log` के साथ रखा जाता है; पुराना `docs/assets/dsh-pdf-table-flow.svg` और उसका हल्का/गहरा जोड़ा इसलिए रखे गए हैं कि पुराने लिंक 404 न हों, जबकि README अब हीरो और flow-v5 इस्तेमाल करता है।
 

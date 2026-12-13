@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-hero-zh-light.webp" width="100%" alt="dsh-pdf-table：把带文本层的 PDF 按坐标还原成行列，导出可逐格核对的 CSV；右侧是样例表 3×4（带 y/x 坐标刻度与「South, East」引号高亮）与 CSV 回执（sha256 c5826d3772fb…）">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-pdf-table/main/docs/assets/dsh-pdf-table-tool-card-2026-12-13.png" width="100%" alt="dsh-pdf-table 真实工具结果卡片：DeepSeek Harness Web UI 中 pdf_tables 工具调用展开后的输入参数与真实输出报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>pdf_tables</code> 工具结果的真实渲染，同一轮还有 <code>pdf_inspect</code> 与 <code>pdf_to_csv</code> 两次真实调用——输入为样例 PDF 绝对路径，展开的卡片显示工具真实输出「PDF tables: 1 page(s), 3 table row(s)」；最终摘要给出真实的 3 行 × 4 列表格（表头 Region | Q1 "units" | Q2 | Q3，数据行 North 120/135/150 与 South, East 90/110/130）以及 CSV 回执（3 行、71 字节、sha256 <code>c5826d3772fb…</code>）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-pdf-table
 
@@ -335,7 +334,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.7`，32 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过）。
+当前版本 `0.2.9`，32 项测试通过（`node --test test/*.test.mjs`）。发布门禁：`node scripts/gate.mjs`（元数据 lint + 公开验收行全过）。
 
 | 路径 | 内容 |
 |---|---|
@@ -347,6 +346,8 @@ node scripts/gate.mjs
 | `test/*.test.mjs` | 32 项 `node --test`（CSV、PDF、路径、插件冒烟、quickstart） |
 | `samples/quickstart/` | 合成 PDF、金标 `expected/result.json` 与复跑脚本 |
 | `docs/assets/` | 配图与终端输出示意渲染（`quickstart.png` / `quickstart.log`） |
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-pdf-table-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 开头 hero 与「它是什么」里的结构图都由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成：hero 用 Pillow 画成 `docs/assets/dsh-pdf-table-hero-{zh,en}-{light,dark}.webp`（1440×576），结构图用手写 SVG 画成 `docs/assets/dsh-pdf-table-flow-v5-{light,dark}.svg`（1100×660，图内只放命令 token，五语共用）；可重复执行：`python scripts/gen-readme-assets.py`（缺字体即报错退出，文字放不进盒子也会中止）。`docs/assets/quickstart.png` 是真实运行截图，配合 `docs/assets/quickstart.log` 保留；旧的 `docs/assets/dsh-pdf-table-flow.svg` 与 `dsh-pdf-table-flow-{light,dark}.svg` 保留不删（避免外链 404），README 已改用 hero + flow-v5。
 
