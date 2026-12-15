@@ -116,7 +116,7 @@ report.pdf ──pdf_inspect──▶ pages · chars_per_page · has_text_layer 
 ## 输入
 
 - 格式：本地 `.pdf` 文件路径，文件必须带文本层（可用 `pdf_inspect` 先检查）。
-- 大小：建议单文件 ≤ 50 MB（这是建议值，不是代码里的硬阈值）；页数不限，`pages` 可按 1-based 页码只选需要的页。
+- 大小：建议单文件 ≤ 50 MB（这是建议值，不是代码里的硬阈值）；默认页数上限 1000 页（可用 `DSH_PDF_TABLE_MAX_PAGES` 调整），`pages` 可按 1-based 页码只选需要的页。
 - 来源：用户自己指定的 PDF；原文件只读，不会被修改。
 - **不支持扫描件**：没有文本层的 PDF 会返回 `E_PDF_NO_TEXT_LAYER`，提示「这是扫描件，请先 OCR」。
 
