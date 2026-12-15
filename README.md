@@ -15,10 +15,10 @@
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-pdf-table/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#兼容性)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-pdf-table?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
@@ -102,7 +102,7 @@ report.pdf ──pdf_inspect──▶ pages · chars_per_page · has_text_layer 
 - **导出路径受控** —— 文件名只允许 `[A-Za-z0-9._-]{1,120}`，`../`、目录分隔符与软链逃逸都会被拒（`E_PDF_PATH_INVALID` / `E_PDF_PATH_NOT_ALLOWED`）。
 - **CSV 引号转义** —— 逗号、双引号、CR/LF 自动整体加引号，内部引号双写（RFC 4180）。
 - **sha256 回执** —— `pdf_to_csv` 返回路径、`sha256`、行数、字节数与实际导出的页码，方便逐项核对。
-- **报错带下一步** —— 9 个稳定 `E_PDF_*` 错误码，统一格式 `<一句人话>（E_PDF_XXX）｜下一步：<一个动作>`，见「错误码」。
+- **报错带下一步** —— 12 个稳定 `E_PDF_*` 错误码，统一格式 `<一句人话>（E_PDF_XXX）｜下一步：<一个动作>`，见「错误码」。
 
 ### `pdf_tables` 的行列规则
 
@@ -195,7 +195,7 @@ North,120,135,150
 | `pdf_to_csv` | `pages` | 否 | 同上 |
 | `pdf_to_csv` | `filename` | 否 | 导出文件名，只允许 `[A-Za-z0-9._-]{1,120}`；默认 `pdf-tables-<sha256 前 12 位>.csv` |
 
-本地写根目录：`$DSH_HOME/dsh-pdf-table`（导出到其下的 `exports/`）。测试可用 `DSH_PDF_TABLE_HOME` 覆盖；`DSH_HOME` 未设置时退回当前工作目录（`process.cwd()/dsh-pdf-table`）——出处 *Observed from `src/plugin/index.ts:9-14`*。
+本地写根目录：`$DSH_HOME/dsh-pdf-table`（导出到其下的 `exports/`）。测试可用 `DSH_PDF_TABLE_HOME` 覆盖；`DSH_HOME` 未设置时退回当前工作目录（`process.cwd()/dsh-pdf-table`）——出处 *Observed from `src/plugin/index.ts:9-14`*。 输入 PDF 默认限制在当前工作目录（realpath 后）；可用 `DSH_PDF_TABLE_INPUT_ROOTS`（按路径分隔符分隔）改输入根，用 `DSH_PDF_TABLE_MAX_PAGES` 改页数上限（默认 1000）。
 
 ## FAQ
 
@@ -216,7 +216,7 @@ North,120,135,150
 <details>
 <summary>CSV 里的逗号和引号会坏吗？</summary>
 
-不会。字段含逗号、双引号、CR/LF 时整体加双引号，内部双引号写成两个双引号（RFC 4180）。样例已覆盖 `South, East` 和 `Q1 "units"` 两种情况；注意本包只做引号转义，不做 Excel 公式前缀清洗。
+不会。字段含逗号、双引号、CR/LF 时整体加双引号，内部双引号写成两个双引号（RFC 4180）。样例已覆盖 `South, East` 和 `Q1 "units"` 两种情况；注意本包同时会按 `'` 前缀中和 Excel 公式前缀。
 
 </details>
 
@@ -261,6 +261,9 @@ North,120,135,150
 | `E_PDF_CORRUPT` | 截断、下载不完整、扩展名是 `.pdf` 但内容不是 | 用阅读器打开后「另存为」一份新 PDF 再重试 |
 | `E_PDF_ENCRYPTED` | 有密码保护，读不到文本层 | 用拥有者密码导出无密码副本（本包不猜密码） |
 | `E_PDF_NO_TEXT_LAYER` | 扫描件/图片型 PDF，没有可提取字符 | 先 OCR 出带文本层的 PDF，再运行 |
+| `E_PDF_NO_TABLE` | 有文本层，但选中页面没有可还原的表格行 | 先用 `pdf_inspect` 核对页面和文本；纯正文 PDF 不支持，表格至少要有一行两个以上单元格 |
+| `E_PDF_PAGE_LIMIT` | PDF 页数超过配置上限（默认 1000） | 拆分 PDF，或用 `DSH_PDF_TABLE_MAX_PAGES` 调高上限 |
+| `E_PDF_INPUT_NOT_ALLOWED` | PDF 路径（realpath 后）不在允许的输入根内 | 把 PDF 放到允许目录，或用 `DSH_PDF_TABLE_INPUT_ROOTS` 配置输入根 |
 | `E_PDF_PAGE_RANGE` | `pages` 为空、非正整数、越界，或单页页码非法 | 页码从 1 开始，按 `pdf_inspect` 返回的 `pages` 传入 |
 | `E_PDF_PATH_NOT_ALLOWED` | 导出路径越过 `exports/`（含 realpath 后越界） | 只传文件名，不要带 `../`、目录分隔符或符号链接 |
 | `E_PDF_EXPORT_FAILED` | 导出目录不可写、磁盘满等本地写失败 | 确认 `$DSH_HOME/dsh-pdf-table` 可写后重试 |
@@ -292,7 +295,7 @@ North,120,135,150
 - 只做坐标聚类：合并单元格、跨行单元格、旋转页面、竖排文本、多栏正文可能误判。
 - 每页使用一套列边界：同一页多张列结构不同的表可能被并成一列集。
 - 不做数值/单位/公式校验，不还原字体、颜色、边框。
-- CSV 只做 RFC 4180 引号转义，不做 Excel 公式前缀清洗；不要用 Excel 直接打开来源不明的 CSV。
+- 导出 CSV 在对逗号、引号、换行做 RFC 4180 转义的同时，会对以 `=`、`+`、`-`、`@`、制表/回车/换行开头的公式形态文本加 `'` 前缀（普通数字保持不变）。
 - 只在本机读写；不联网、不调用模型、不上传。
 - 仅公开/合成样例；alpha/partial、not counted，不作 GA 或生产可用声明。
 
@@ -308,7 +311,7 @@ North,120,135,150
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | 平台 | 全平台；仅本地文件 |
 | 数据 | 不联网、不调用模型、不上传 |
@@ -338,7 +341,7 @@ node scripts/gate.mjs
 
 | 路径 | 内容 |
 |---|---|
-| `src/core/pdf.ts` | pdfjs 加载、文本项提取、行列聚类、9 个稳定错误码 |
+| `src/core/pdf.ts` | pdfjs 加载、文本项提取、行列聚类、12 个稳定错误码 |
 | `src/core/csv.ts` | RFC 4180 字段转义与 CSV 拼装 |
 | `src/core/safe-path.ts` | 导出文件名白名单与目录逃逸校验 |
 | `src/plugin/index.ts` | `resolveBaseDir`（`DSH_PDF_TABLE_HOME` / `DSH_HOME`）与 `apply` |

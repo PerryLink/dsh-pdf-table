@@ -13,6 +13,19 @@ export function resolveBaseDir(env: NodeJS.ProcessEnv = process.env): string {
   return path.join(dshHome || process.cwd(), 'dsh-pdf-table')
 }
 
+/** Read roots: `$DSH_PDF_TABLE_INPUT_ROOTS` (path-delimited), else the current working directory. */
+export function resolveInputRoots(env: NodeJS.ProcessEnv = process.env): string[] {
+  const raw = env.DSH_PDF_TABLE_INPUT_ROOTS?.trim()
+  const parts = raw ? raw.split(path.delimiter) : [process.cwd()]
+  return parts.map((part) => part.trim()).filter((part) => part !== '').map((part) => path.resolve(part))
+}
+
+/** Page cap: `$DSH_PDF_TABLE_MAX_PAGES`, default 1000. */
+export function resolveMaxPages(env: NodeJS.ProcessEnv = process.env): number {
+  const parsed = Number(env.DSH_PDF_TABLE_MAX_PAGES)
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : 1000
+}
+
 export async function apply(ctx: Context): Promise<void> {
-  for (const tool of createTools({ baseDir: resolveBaseDir() })) ctx.tools.register(tool)
+  for (const tool of createTools({ baseDir: resolveBaseDir(), inputRoots: resolveInputRoots(), maxPages: resolveMaxPages() })) ctx.tools.register(tool)
 }

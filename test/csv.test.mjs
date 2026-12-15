@@ -79,13 +79,15 @@ test('pdf_to_csv rejects a traversal filename without writing outside exports', 
   await assert.rejects(() => local['pdf_to_csv'].execute({ path: file, filename: '/tmp/evil.csv' }, exec), /E_PDF_PATH_INVALID/)
 })
 
-test('pdf_to_csv writes an empty file when the PDF has text but no table rows', async (t) => {
+test('pdf_to_csv fails closed when the PDF has text but no table rows', async (t) => {
   const dir = await tempDir(t)
   const file = await writePdfBytes(dir, 'prose.pdf', await buildProseOnlyPdf())
   const local = Object.fromEntries(createTools({ baseDir: path.join(dir, 'store') }).map((tool) => [tool.name, tool]))
-  const result = await local['pdf_to_csv'].execute({ path: file, filename: 'empty.csv' }, exec)
-  assert.equal(result.rows, 0)
-  assert.equal(result.bytes, 0)
-  assert.equal(result.sha256, sha256(''))
-  assert.equal(await readFile(result.path, 'utf8'), '')
+  await assert.rejects(() => local['pdf_to_csv'].execute({ path: file, filename: 'empty.csv' }, exec), /E_PDF_NO_TABLE/)
+})
+
+test('toCsv neutralizes formula prefixes but keeps plain numbers', () => {
+  assert.equal(toCsv([['=1+1']]), "'=1+1\n")
+  assert.equal(toCsv([['@cmd']]), "'@cmd\n")
+  assert.equal(toCsv([['-1.5']]), '-1.5\n')
 })

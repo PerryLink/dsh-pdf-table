@@ -15,10 +15,10 @@ Extractor de tablas de PDF totalmente local para DeepSeek Harness: `pdf_inspect`
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-pdf-table/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-pdf-table?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
@@ -199,7 +199,7 @@ Este plugin **no tiene claves Config**: tras montarlo todo está disponible y lo
 | `pdf_to_csv` | `pages` | no | Igual que arriba |
 | `pdf_to_csv` | `filename` | no | Nombre de exportación, solo `[A-Za-z0-9._-]{1,120}`; por defecto `pdf-tables-<12 primeros caracteres del sha256>.csv` |
 
-Raíz de escritura local: `$DSH_HOME/dsh-pdf-table` (se exporta a su `exports/`). En pruebas se puede sobrescribir con `DSH_PDF_TABLE_HOME`; si `DSH_HOME` no está definida, el plugin usa el directorio de trabajo actual (`process.cwd()/dsh-pdf-table`): *Observed from `src/plugin/index.ts:9-14`*.
+Raíz de escritura local: `$DSH_HOME/dsh-pdf-table` (se exporta a su `exports/`). En pruebas se puede sobrescribir con `DSH_PDF_TABLE_HOME`; si `DSH_HOME` no está definida, el plugin usa el directorio de trabajo actual (`process.cwd()/dsh-pdf-table`): *Observed from `src/plugin/index.ts:9-14`*. Los PDF de entrada se restringen a las raíces configuradas (tras realpath); ajusta `DSH_PDF_TABLE_INPUT_ROOTS` (separadas por el separador de rutas) y `DSH_PDF_TABLE_MAX_PAGES` para el límite de páginas (1000 por defecto).
 
 ## FAQ
 
@@ -220,7 +220,7 @@ Primero ejecuta `node samples/quickstart/run.mjs --check` para descartar un prob
 <details>
 <summary>¿Son seguras las comas y comillas dentro de las celdas?</summary>
 
-Sí. Los campos con coma, comilla doble, CR o LF se entrecomillan y las comillas internas se duplican (RFC 4180). El ejemplo cubre `South, East` y `Q1 "units"`. Ojo: este paquete solo hace entrecomillado, no limpia prefijos de fórmula de Excel.
+Sí. Los campos con coma, comilla doble, CR o LF se entrecomillan y las comillas internas se duplican (RFC 4180). El ejemplo cubre `South, East` y `Q1 "units"`. Ojo: este paquete también neutraliza prefijos de fórmula de Excel con un `'` inicial.
 
 </details>
 
@@ -265,6 +265,9 @@ Sistemas externos: ninguno.
 | `E_PDF_CORRUPT` | Archivo truncado o incompleto, o un `.pdf` que no es PDF | Ábrelo en un lector y guarda una copia nueva; reintenta |
 | `E_PDF_ENCRYPTED` | Protegido con contraseña, la capa de texto no se puede leer | Exporta una copia sin contraseña con la contraseña de propietario (este paquete nunca adivina contraseñas) |
 | `E_PDF_NO_TEXT_LAYER` | PDF escaneado o solo de imagen, sin caracteres extraíbles | Haz OCR a un PDF con texto y vuelve a ejecutar |
+| `E_PDF_NO_TABLE` | Las páginas seleccionadas tienen texto pero no filas de tabla extraíbles | Revisa las páginas con `pdf_inspect`; los PDF de solo prosa no son compatibles; una tabla necesita al menos una fila de dos celdas |
+| `E_PDF_PAGE_LIMIT` | El PDF supera el límite de páginas configurado (1000 por defecto) | Divide el PDF o sube `DSH_PDF_TABLE_MAX_PAGES` |
+| `E_PDF_INPUT_NOT_ALLOWED` | La ruta del PDF (tras realpath) queda fuera de las raíces de entrada configuradas | Mueve el PDF a un directorio permitido o configura `DSH_PDF_TABLE_INPUT_ROOTS` |
 | `E_PDF_PAGE_RANGE` | `pages` vacío, no entero positivo, fuera de rango o con una página inválida | Empieza en 1 y usa el `pages` que devuelve `pdf_inspect` |
 | `E_PDF_PATH_NOT_ALLOWED` | La ruta de exportación se sale de `exports/` (también tras realpath) | Pasa solo un nombre de archivo, sin `../`, separadores ni enlaces simbólicos |
 | `E_PDF_EXPORT_FAILED` | Fallo de escritura local: directorio no escribible, disco lleno, etc. | Comprueba que `$DSH_HOME/dsh-pdf-table` sea escribible y reintenta |
@@ -296,7 +299,7 @@ Los fixtures públicos/sintéticos están en `samples/quickstart/`; `ACCEPTANCE.
 - Solo agrupación por coordenadas: celdas combinadas, celdas entre páginas, páginas giradas, texto vertical y prosa a varias columnas pueden leerse mal.
 - Una sola estructura de columnas por página: dos tablas de formas distintas en la misma página pueden acabar en una única estructura.
 - Sin validación de números, unidades ni fórmulas; no se reconstruyen fuentes, colores ni bordes.
-- El CSV solo aplica entrecomillado RFC 4180; no se limpian los prefijos de fórmula de Excel.
+- El CSV exportado aplica comillas RFC 4180 y neutraliza prefijos de fórmula de Excel con un `'` inicial (los números simples permanecen numéricos).
 - Solo local: sin red, sin llamada al modelo, sin subida.
 - Solo muestras públicas/sintéticas; alpha/partial, not counted, sin declaración GA ni de disponibilidad para producción.
 
@@ -312,7 +315,7 @@ Los fixtures públicos/sintéticos están en `samples/quickstart/`; `ACCEPTANCE.
 
 | Dimensión | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Todas; solo archivos locales |
 | Datos | Sin red, sin llamada al modelo, sin subida |

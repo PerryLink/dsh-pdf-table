@@ -116,16 +116,30 @@ test('pdf_tables rejects a scanned PDF with E_PDF_NO_TEXT_LAYER', async (t) => {
   await assert.rejects(() => tools['pdf_tables'].execute({ path: file }, exec), /E_PDF_NO_TEXT_LAYER/)
 })
 
-test('pdf_tables returns no rows for a text-only page without a table', async (t) => {
+test('pdf_tables fails closed for a text-only page without a table', async (t) => {
   const dir = await tempDir(t)
   const file = await writePdfBytes(dir, 'prose.pdf', await buildProseOnlyPdf())
-  const result = await tools['pdf_tables'].execute({ path: file }, exec)
-  assert.equal(result.rows, 0)
-  assert.deepEqual(result.tables, [{ page: 1, rows: [] }])
+  await assert.rejects(() => tools['pdf_tables'].execute({ path: file }, exec), /E_PDF_NO_TABLE/)
 })
 
 test('a zero-page PDF is treated as having no usable text', async (t) => {
   const dir = await tempDir(t)
   const file = await writePdfBytes(dir, 'zero.pdf', await buildZeroPagePdf())
   await assert.rejects(() => tools['pdf_inspect'].execute({ path: file }, exec), /E_PDF_NO_TEXT_LAYER|E_PDF_EMPTY/)
+})
+
+test('configured input roots reject PDFs outside them', async (t) => {
+  const dir = await tempDir(t)
+  const other = await tempDir(t)
+  const file = await writePdfBytes(dir, 'report.pdf', await buildReportPdf())
+  const restricted = Object.fromEntries(createTools({ baseDir: path.join(dir, 'store'), inputRoots: [other], maxPages: 10 }).map((tool) => [tool.name, tool]))
+  await assert.rejects(() => restricted['pdf_inspect'].execute({ path: file }, exec), /E_PDF_INPUT_NOT_ALLOWED/)
+  const allowed = Object.fromEntries(createTools({ baseDir: path.join(dir, 'store'), inputRoots: [dir], maxPages: 10 }).map((tool) => [tool.name, tool]))
+  assert.equal((await allowed['pdf_inspect'].execute({ path: file }, exec)).pages, 1)
+})
+test('the configured page cap fails before extraction', async (t) => {
+  const dir = await tempDir(t)
+  const file = await writePdfBytes(dir, 'two.pdf', await buildTwoPagePdf())
+  const capped = Object.fromEntries(createTools({ baseDir: path.join(dir, 'store'), maxPages: 1 }).map((tool) => [tool.name, tool]))
+  await assert.rejects(() => capped['pdf_tables'].execute({ path: file }, exec), /E_PDF_PAGE_LIMIT/)
 })

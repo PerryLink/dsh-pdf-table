@@ -15,10 +15,10 @@ Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibility)
 [![npm](https://img.shields.io/npm/v/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-pdf-table/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibility)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibility)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-pdf-table?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
@@ -102,7 +102,7 @@ Tool names are stable API; descriptions stay in English to match runtime output.
 - **Controlled export path** — the filename must match `[A-Za-z0-9._-]{1,120}`; `../`, path separators and symlink escapes are rejected (`E_PDF_PATH_INVALID` / `E_PDF_PATH_NOT_ALLOWED`).
 - **CSV quote escaping** — fields containing a comma, a double quote, CR or LF are quoted, and embedded quotes are doubled (RFC 4180).
 - **sha256 receipt** — `pdf_to_csv` returns the path, `sha256`, row count, byte count and the pages actually exported, so every field can be checked.
-- **Errors carry the next action** — nine stable `E_PDF_*` codes, each rendered as one human sentence plus one next action; see "Error codes".
+- **Errors carry the next action** — twelve stable `E_PDF_*` codes, each rendered as one human sentence plus one next action; see "Error codes".
 
 ### Row/column rules used by `pdf_tables`
 
@@ -199,7 +199,7 @@ This plugin has **no Config keys** — after mounting, everything is available, 
 | `pdf_to_csv` | `pages` | no | Same as above |
 | `pdf_to_csv` | `filename` | no | Export filename, `[A-Za-z0-9._-]{1,120}` only; default `pdf-tables-<first 12 sha256 chars>.csv` |
 
-Local write root: `$DSH_HOME/dsh-pdf-table` (exports land in its `exports/`). Tests can override it with `DSH_PDF_TABLE_HOME`; when `DSH_HOME` is unset the plugin falls back to the current working directory (`process.cwd()/dsh-pdf-table`) — *Observed from `src/plugin/index.ts:9-14`*.
+Local write root: `$DSH_HOME/dsh-pdf-table` (exports land in its `exports/`). Tests can override it with `DSH_PDF_TABLE_HOME`; when `DSH_HOME` is unset the plugin falls back to the current working directory (`process.cwd()/dsh-pdf-table`) — *Observed from `src/plugin/index.ts:9-14`*. Input PDFs are restricted to the configured input roots (after realpath); set `DSH_PDF_TABLE_INPUT_ROOTS` (path-delimited) to change them (default: current working directory), and `DSH_PDF_TABLE_MAX_PAGES` for the page cap (default 1000).
 
 ## FAQ
 
@@ -220,7 +220,7 @@ First run `node samples/quickstart/run.mjs --check` to rule out an environment p
 <details>
 <summary>Are commas and quotes in cells safe?</summary>
 
-Yes. Fields containing a comma, a double quote, CR or LF are quoted and embedded quotes are doubled (RFC 4180). The sample covers both `South, East` and `Q1 "units"`. Note that this package only does quote escaping — it does not sanitise Excel formula prefixes.
+Yes. Fields containing a comma, a double quote, CR or LF are quoted and embedded quotes are doubled (RFC 4180). The sample covers both `South, East` and `Q1 "units"`. Note that this package also neutralises Excel formula prefixes with a leading `'`.
 
 </details>
 
@@ -265,6 +265,9 @@ External systems: none.
 | `E_PDF_CORRUPT` | Truncated or incomplete file, or a `.pdf` that is not a PDF | Open it in a reader and "save as" a fresh PDF, then retry |
 | `E_PDF_ENCRYPTED` | Password-protected, so the text layer is unreadable | Export a password-free copy with the owner password (this package never guesses passwords) |
 | `E_PDF_NO_TEXT_LAYER` | Scanned/image-only PDF with no extractable characters | OCR it into a text PDF first, then run again |
+| `E_PDF_NO_TABLE` | Selected pages have text but no extractable table rows | Check pages with `pdf_inspect`; prose-only PDFs are unsupported; a table needs at least one row with two cells |
+| `E_PDF_PAGE_LIMIT` | PDF page count exceeds the configured cap (default 1000) | Split the PDF or raise `DSH_PDF_TABLE_MAX_PAGES` |
+| `E_PDF_INPUT_NOT_ALLOWED` | PDF path (after realpath) is outside the configured input roots | Move the PDF into an allowed directory or configure `DSH_PDF_TABLE_INPUT_ROOTS` |
 | `E_PDF_PAGE_RANGE` | `pages` is empty, not a positive integer, out of range, or an invalid single page | Start at 1 and use the `pages` value returned by `pdf_inspect` |
 | `E_PDF_PATH_NOT_ALLOWED` | The export path escapes `exports/` (also after realpath) | Pass a bare filename without `../`, path separators or symlinks |
 | `E_PDF_EXPORT_FAILED` | Local write failed: unwritable directory, disk full, etc. | Make sure `$DSH_HOME/dsh-pdf-table` is writable, then retry |
@@ -296,7 +299,7 @@ Public/synthetic fixtures live in `samples/quickstart/`; `ACCEPTANCE.csv` record
 - Coordinate clustering only: merged cells, cross-page cells, rotated pages, vertical text and multi-column prose may be misread.
 - One column set per page: two differently shaped tables on the same page can be merged into one column set.
 - No numeric/unit/formula validation; fonts, colours and borders are not reconstructed.
-- CSV uses RFC 4180 quote escaping only; Excel formula prefixes are not sanitised.
+- Exported CSV uses RFC 4180 quoting and neutralises Excel formula prefixes with a leading `'` (plain numbers stay numeric).
 - Local only: no network, no model call, no upload.
 - Public/synthetic samples only; alpha/partial, not counted, no GA or production-readiness claim.
 
@@ -312,7 +315,7 @@ Public/synthetic fixtures live in `samples/quickstart/`; `ACCEPTANCE.csv` record
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Platforms | All; local files only |
 | Data | No network, no model call, no upload |
@@ -342,7 +345,7 @@ Current version `0.2.9`, 32 tests pass (`node --test test/*.test.mjs`). Release 
 
 | Path | Contents |
 |---|---|
-| `src/core/pdf.ts` | pdfjs loading, text items, row/column clustering, nine stable error codes |
+| `src/core/pdf.ts` | pdfjs loading, text items, row/column clustering, twelve stable error codes |
 | `src/core/csv.ts` | RFC 4180 field escaping and CSV assembly |
 | `src/core/safe-path.ts` | Export filename whitelist and directory-escape checks |
 | `src/plugin/index.ts` | `resolveBaseDir` (`DSH_PDF_TABLE_HOME` / `DSH_HOME`) and `apply` |

@@ -15,10 +15,10 @@ DeepSeek Harness के लिए पूरी तरह स्थानीय P
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1--rc.3%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-pdf-table/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/actions/workflows/ci.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-pdf-table?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-pdf-table/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-pdf-table?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-pdf-table)
@@ -197,7 +197,7 @@ North,120,135,150
 | `pdf_to_csv` | `pages` | नहीं | ऊपर जैसा |
 | `pdf_to_csv` | `filename` | नहीं | निर्यात फ़ाइल नाम, केवल `[A-Za-z0-9._-]{1,120}`; डिफ़ॉल्ट `pdf-tables-<sha256 के पहले 12 अक्षर>.csv` |
 
-स्थानीय लेखन रूट: `$DSH_HOME/dsh-pdf-table` (निर्यात उसके `exports/` में)। परीक्षण में `DSH_PDF_TABLE_HOME` से बदला जा सकता है; `DSH_HOME` सेट न हो तो प्लगइन वर्तमान कार्य निर्देशिका (`process.cwd()/dsh-pdf-table`) पर लौटता है — *Observed from `src/plugin/index.ts:9-14`*।
+स्थानीय लेखन रूट: `$DSH_HOME/dsh-pdf-table` (निर्यात उसके `exports/` में)। परीक्षण में `DSH_PDF_TABLE_HOME` से बदला जा सकता है; `DSH_HOME` सेट न हो तो प्लगइन वर्तमान कार्य निर्देशिका (`process.cwd()/dsh-pdf-table`) पर लौटता है — *Observed from `src/plugin/index.ts:9-14`*। इनपुट PDF कॉन्फ़िगर इनपुट रूट (realpath के बाद) तक सीमित हैं; `DSH_PDF_TABLE_INPUT_ROOTS` (पथ-विभाजक से अलग) और `DSH_PDF_TABLE_MAX_PAGES` (डिफ़ॉल्ट 1000) से बदलें।
 
 ## FAQ
 
@@ -218,7 +218,7 @@ North,120,135,150
 <details>
 <summary>सेल में अल्पविराम और उद्धरण सुरक्षित हैं?</summary>
 
-हाँ। अल्पविराम, दोहरा उद्धरण, CR या LF वाले फ़ील्ड कोट में लपेटे जाते हैं और अंदर के उद्धरण दोहराए जाते हैं (RFC 4180)। नमूना `South, East` और `Q1 "units"` दोनों को कवर करता है। ध्यान दें: यह पैकेज केवल कोट एस्केप करता है, Excel सूत्र उपसर्ग साफ़ नहीं करता।
+हाँ। अल्पविराम, दोहरा उद्धरण, CR या LF वाले फ़ील्ड कोट में लपेटे जाते हैं और अंदर के उद्धरण दोहराए जाते हैं (RFC 4180)। नमूना `South, East` और `Q1 "units"` दोनों को कवर करता है। ध्यान दें: यह पैकेज Excel सूत्र उपसर्गों को प्रारंभिक `'` से न्यूट्रल करता है।
 
 </details>
 
@@ -263,6 +263,9 @@ North,120,135,150
 | `E_PDF_CORRUPT` | कटी-फटी या अधूरी फ़ाइल, या `.pdf` जो वास्तव में PDF नहीं है | रीडर में खोलकर नई प्रति "Save as" करें, फिर दोबारा चलाएँ |
 | `E_PDF_ENCRYPTED` | पासवर्ड से सुरक्षित, टेक्स्ट-लेयर पढ़ा नहीं जा सकता | मालिक पासवर्ड से बिना पासवर्ड प्रति निर्यात करें (यह पैकेज पासवर्ड का अनुमान नहीं लगाता) |
 | `E_PDF_NO_TEXT_LAYER` | स्कैन या केवल-छवि PDF, कोई निकालने योग्य अक्षर नहीं | पहले OCR कराकर टेक्स्ट वाली PDF बनाएँ, फिर दोबारा चलाएँ |
+| `E_PDF_NO_TABLE` | चयनित पृष्ठों में टेक्स्ट है पर निकालने योग्य तालिका पंक्तियाँ नहीं | `pdf_inspect` से पृष्ठ जाँचें; केवल-गद्य PDF समर्थित नहीं; तालिका में कम से कम दो सेल वाली एक पंक्ति चाहिए |
+| `E_PDF_PAGE_LIMIT` | PDF पृष्ठ संख्या कॉन्फ़िगर सीमा (डिफ़ॉल्ट 1000) से अधिक है | PDF विभाजित करें या `DSH_PDF_TABLE_MAX_PAGES` बढ़ाएँ |
+| `E_PDF_INPUT_NOT_ALLOWED` | PDF पथ (realpath के बाद) कॉन्फ़िगर किए गए इनपुट रूट के बाहर है | PDF को अनुमत निर्देशिका में रखें या `DSH_PDF_TABLE_INPUT_ROOTS` सेट करें |
 | `E_PDF_PAGE_RANGE` | `pages` खाली, धनात्मक पूर्णांक नहीं, सीमा से बाहर या अमान्य पृष्ठ | 1 से शुरू करें और `pdf_inspect` के `pages` का उपयोग करें |
 | `E_PDF_PATH_NOT_ALLOWED` | निर्यात पथ `exports/` से बाहर जाता है (realpath के बाद भी) | केवल फ़ाइल नाम दें, `../`, पथ विभाजक या सिम्लिंक नहीं |
 | `E_PDF_EXPORT_FAILED` | स्थानीय लेखन विफल: निर्देशिका लिखने योग्य नहीं, डिस्क भरी आदि | `$DSH_HOME/dsh-pdf-table` के लिखने योग्य होने की पुष्टि करें और दोबारा चलाएँ |
@@ -294,7 +297,7 @@ North,120,135,150
 - केवल निर्देशांक समूहन: मर्ज किए गए सेल, पृष्ठों के पार सेल, घुमाए गए पृष्ठ, लंबवत टेक्स्ट और बहु-स्तंभी गद्य गलत पढ़े जा सकते हैं।
 - प्रति पृष्ठ एक स्तंभ समुच्चय: एक ही पृष्ठ पर अलग आकार की दो तालिकाएँ एक समुच्चय में मिल सकती हैं।
 - संख्या/इकाई/सूत्र की जाँच नहीं; फ़ॉन्ट, रंग और बॉर्डर नहीं बनाए जाते।
-- CSV केवल RFC 4180 कोट एस्केप करता है; Excel सूत्र उपसर्ग साफ़ नहीं होते।
+- निर्यातित CSV RFC 4180 उद्धरण करता है और Excel सूत्र उपसर्गों को प्रारंभिक `'` से न्यूट्रल करता है (सादे अंक वैसे ही रहते हैं)।
 - केवल स्थानीय: कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं।
 - केवल सार्वजनिक/कृत्रिम नमूने; alpha/partial, not counted, GA या उत्पादन-तैयारी का दावा नहीं।
 
@@ -310,7 +313,7 @@ North,120,135,150
 
 | आयाम | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म | सभी; केवल स्थानीय फ़ाइलें |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |

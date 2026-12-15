@@ -10,6 +10,9 @@ export type PdfTableErrorCode =
   | 'E_PDF_CORRUPT'
   | 'E_PDF_ENCRYPTED'
   | 'E_PDF_NO_TEXT_LAYER'
+  | 'E_PDF_NO_TABLE'
+  | 'E_PDF_INPUT_NOT_ALLOWED'
+  | 'E_PDF_PAGE_LIMIT'
   | 'E_PDF_PAGE_RANGE'
   | 'E_PDF_PATH_NOT_ALLOWED'
   | 'E_PDF_EXPORT_FAILED'
@@ -43,6 +46,18 @@ const PDF_HUMAN: Record<PdfTableErrorCode, HumanMessage> = {
   E_PDF_NO_TEXT_LAYER: {
     text: '这份 PDF 没有文本层；这是扫描件，请先 OCR',
     next: '先用 OCR 工具生成带文本层的 PDF，再运行 pdf_inspect 或 pdf_tables',
+  },
+  E_PDF_NO_TABLE: {
+    text: '这份 PDF 有文本层，但选中的页面里没有可还原的表格行',
+    next: '先用 pdf_inspect 核对页面与文本数量；纯正文 PDF 不支持，表格至少要有一行两个以上单元格',
+  },
+  E_PDF_INPUT_NOT_ALLOWED: {
+    text: 'PDF 路径不在允许的输入根目录内',
+    next: '把 PDF 放到允许目录，或用 DSH_PDF_TABLE_INPUT_ROOTS 配置输入根目录',
+  },
+  E_PDF_PAGE_LIMIT: {
+    text: 'PDF 页数超过配置的上限',
+    next: '拆分 PDF，或用 DSH_PDF_TABLE_MAX_PAGES 调高页数上限',
   },
   E_PDF_PAGE_RANGE: {
     text: 'pages 里的页码超出范围或不是正整数',
@@ -169,7 +184,7 @@ function toTextItem(raw: unknown): PdfTextItem | undefined {
  * Open a text-based PDF and expose its page text items.
  * The PDF is parsed locally with pdfjs-dist; no network request is made.
  */
-export async function openPdf(filePath: string): Promise<PdfHandle> {
+export async function openPdf(filePath: string, maxPages?: number): Promise<PdfHandle> {
   const buffer = await readPdfBuffer(filePath)
   const sha256 = createHash('sha256').update(buffer).digest('hex')
   let pdfjs: PdfJsModule
@@ -194,6 +209,10 @@ export async function openPdf(filePath: string): Promise<PdfHandle> {
   if (!Number.isInteger(doc.numPages) || doc.numPages < 1) {
     await doc.destroy().catch(() => undefined)
     throw new PdfTableError('E_PDF_EMPTY', 'PDF 页数为 0')
+  }
+  if (maxPages !== undefined && doc.numPages > maxPages) {
+    await doc.destroy().catch(() => undefined)
+    throw new PdfTableError('E_PDF_PAGE_LIMIT', `pages=${doc.numPages}; limit=${maxPages}`)
   }
   return {
     numPages: doc.numPages,
@@ -233,8 +252,8 @@ export async function openPdf(filePath: string): Promise<PdfHandle> {
 }
 
 /** Count visible text characters per page and fail when the selected PDF has no text layer. */
-export async function inspectPdf(filePath: string): Promise<PdfInspection> {
-  const pdf = await openPdf(filePath)
+export async function inspectPdf(filePath: string, maxPages?: number): Promise<PdfInspection> {
+  const pdf = await openPdf(filePath, maxPages)
   try {
     const charsPerPage: number[] = []
     for (let page = 1; page <= pdf.numPages; page += 1) {
@@ -386,5 +405,8 @@ export async function readTables(pdf: PdfHandle, pages?: number[]): Promise<PdfT
     tables.push({ page, rows: extractRows(items) })
   }
   if (textItems === 0) throw new PdfTableError('E_PDF_NO_TEXT_LAYER', `选中 ${selected.length} 页都没有可提取字符`)
+  if (tables.every((table) => table.rows.length === 0)) {
+    throw new PdfTableError('E_PDF_NO_TABLE', `选中 ${selected.length} 页有文本，但没有可还原的表格行`)
+  }
   return tables
 }

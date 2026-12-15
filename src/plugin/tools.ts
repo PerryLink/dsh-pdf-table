@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { writeFile } from 'node:fs/promises'
+import { realpath, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { defineTool } from '@deepseek-ai/dsh-tools'
 import { toCsv } from '../core/csv.js'
@@ -9,12 +9,29 @@ import { safeExportPath } from '../core/safe-path.js'
 export interface ToolDeps {
   /** Local write root; the plugin uses `$DSH_HOME/dsh-pdf-table`. */
   baseDir: string
+  /** Read roots for input PDFs; when set, paths (after realpath) must stay inside one. */
+  inputRoots?: string[]
+  /** Maximum accepted page count; defaults to 1000. */
+  maxPages?: number
 }
 
 const text = (value: string) => [{ type: 'text' as const, text: value }]
 const sha256 = (value: string | Buffer) => createHash('sha256').update(value).digest('hex')
 
 export function createTools(deps: ToolDeps) {
+  const maxPages = deps.maxPages ?? 1000
+  const inputRoots = deps.inputRoots?.map((root) => path.resolve(root))
+  const checkedInput = async (filePath: string): Promise<string> => {
+    if (inputRoots === undefined || inputRoots.length === 0) return filePath
+    const resolved = await realpath(path.resolve(filePath)).catch(() => undefined)
+    // Let openPdf report missing/invalid paths with its normal error codes.
+    if (resolved === undefined) return filePath
+    const roots = await Promise.all(inputRoots.map(async (root) => (await realpath(root).catch(() => root))))
+    if (!roots.some((root) => resolved === root || resolved.startsWith(`${root}${path.sep}`))) {
+      throw new PdfTableError('E_PDF_INPUT_NOT_ALLOWED', resolved)
+    }
+    return filePath
+  }
   const inspect = defineTool({
     name: 'pdf_inspect',
     description: 'Inspect a text-based PDF: page count, text characters per page, and whether it has a text layer. No OCR; a scanned PDF fails with E_PDF_NO_TEXT_LAYER.',
@@ -34,7 +51,7 @@ export function createTools(deps: ToolDeps) {
       render: (_args, value: PdfInspection) => text(`PDF ${value.pages} page(s), ${value.total_chars} text chars, text layer ${value.has_text_layer ? 'yes' : 'no'}`),
     },
     async execute(args) {
-      return inspectPdf(args.path)
+      return inspectPdf(await checkedInput(args.path), maxPages)
     },
   })
 
@@ -68,7 +85,7 @@ export function createTools(deps: ToolDeps) {
       render: (_args, value: { tables: PdfTable[]; rows: number }) => text(`PDF tables: ${value.tables.length} page(s), ${value.rows} table row(s)`),
     },
     async execute(args) {
-      const pdf = await openPdf(args.path)
+      const pdf = await openPdf(await checkedInput(args.path), maxPages)
       try {
         const extracted = await readTables(pdf, args.pages)
         return { tables: extracted, rows: extracted.reduce((total, table) => total + table.rows.length, 0) }
@@ -101,7 +118,7 @@ export function createTools(deps: ToolDeps) {
       render: (_args, value: { path: string; rows: number }) => text(`CSV ${value.rows} row(s) -> ${value.path}`),
     },
     async execute(args) {
-      const pdf = await openPdf(args.path)
+      const pdf = await openPdf(await checkedInput(args.path), maxPages)
       try {
         const extracted = await readTables(pdf, args.pages)
         const rows = extracted.flatMap((table) => table.rows)
