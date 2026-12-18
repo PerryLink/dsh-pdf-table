@@ -10,7 +10,7 @@
 
 Extrator de tabelas de PDF totalmente local para o DeepSeek Harness: `pdf_inspect` verifica se existe camada de texto, `pdf_tables` reconstrói linhas e colunas a partir das coordenadas e `pdf_to_csv` grava um CSV com aspas — sem rede, sem chamada ao modelo, sem upload e sem OCR.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -341,7 +341,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Versão atual `0.2.11`, 32 testes passando (`node --test test/*.test.mjs`). Portão de publicação: `node scripts/gate.mjs` (lint de metadados + todas as linhas públicas de aceitação).
+Versão atual `0.2.12`, 32 testes passando (`node --test test/*.test.mjs`). Portão de publicação: `node scripts/gate.mjs` (lint de metadados + todas as linhas públicas de aceitação).
 
 | Caminho | Conteúdo |
 |---|---|

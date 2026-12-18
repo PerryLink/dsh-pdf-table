@@ -10,7 +10,7 @@
 
 A local-only PDF table extractor for DeepSeek Harness: `pdf_inspect` checks for a text layer, `pdf_tables` rebuilds rows and columns from item coordinates, `pdf_to_csv` writes a quoted CSV — no network, no model call, no upload, and no OCR.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -341,7 +341,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.11`, 32 tests pass (`node --test test/*.test.mjs`). Release gate: `node scripts/gate.mjs` (metadata lint + every public acceptance row).
+Current version `0.2.12`, 32 tests pass (`node --test test/*.test.mjs`). Release gate: `node scripts/gate.mjs` (metadata lint + every public acceptance row).
 
 | Path | Contents |
 |---|---|
