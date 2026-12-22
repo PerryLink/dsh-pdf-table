@@ -1,6 +1,6 @@
 {
   "name": "dsh-pdf-table",
-  "version": "0.2.14",
+  "version": "0.2.15",
   "description": "Extract text-layer tables from local PDFs via coordinate clustering and export RFC 4180 CSV with SHA-256 receipts.",
   "type": "module",
   "main": "./lib/plugin/index.js",
