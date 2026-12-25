@@ -5,7 +5,7 @@
 [中文](README.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Local text-layer extraction only, no network calls, no model calls
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Local text-layer extraction only, no network calls, no model calls
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ No Schemastery configuration keys are required. Use `DSH_PDF_TABLE_HOME`, `DSH_P
 
 | Dimension | Requirement |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Runtime Dependencies | `pdfjs-dist 5.4.394` |
 | Platform | Any environment running DSH (pure ESM) |
