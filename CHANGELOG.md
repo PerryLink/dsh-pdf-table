@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.2.17] - 2026-12-26
+
+- Align README compatibility notes, acceptance evidence and safe-path regression tests for DSH 0.4.x.
+
 ## [0.2.16] - 2026-12-24
 
 - Compatibility: align with DeepSeek Harness 0.4.0-alpha.1 (`dsh-v0.4.0-alpha.1`); refresh devDependencies/toolchain pins, append-only peer/engines clauses, and the five-language README verification stamps.
