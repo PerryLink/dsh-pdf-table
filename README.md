@@ -34,11 +34,13 @@ dsh plugin --profile web add dsh-pdf-table
       name: dsh-pdf-table
 ```
 
-3. 运行随包样例验证：
+3. 运行随包样例验证，或装完后第一句试试（例如：“先用 `pdf_inspect` 检查 `./report.pdf` 是否有文本层，再把第 1 页表格导出为 CSV”）：
 
 ```sh
 node samples/quickstart/run.mjs --check
 ```
+
+> **边界提示**：仅处理**包含可复制文本层的 PDF**（纯扫描图片件会直接返回 `E_PDF_NO_TEXT_LAYER` 并提示先做 OCR）；复杂跨行合并单元格建议导出后人工复核。若从 Git 源码或 `.tgz` 离线安装，请先在仓库目录执行 `pnpm install && pnpm build`。
 
 卸载命令：`dsh plugin --profile web remove dsh-pdf-table`。
 

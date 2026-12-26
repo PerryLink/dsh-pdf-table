@@ -34,11 +34,13 @@ dsh plugin --profile web add dsh-pdf-table
       name: dsh-pdf-table
 ```
 
-3. Verify with the bundled sample:
+3. Verify with the bundled sample, or try a first prompt in chat (*"Run `pdf_inspect` on `./report.pdf` to confirm it has a text layer, then export page 1 tables to CSV"*):
 
 ```sh
 node samples/quickstart/run.mjs --check
 ```
+
+> **Scope note**: Works only on **PDFs with a selectable text layer** (scanned image-only PDFs fail fast with `E_PDF_NO_TEXT_LAYER` and require OCR first); review complex multi-row merged cells after export. When installing from a Git checkout or tarball, run `pnpm install && pnpm build` first.
 
 Uninstall with `dsh plugin --profile web remove dsh-pdf-table`.
 
