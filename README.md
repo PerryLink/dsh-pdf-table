@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地文本层提取、无网络请求、无模型调用
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 仅本地文本层提取、无网络请求、无模型调用
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -43,6 +43,11 @@ node samples/quickstart/run.mjs --check
 > **边界提示**：仅处理**包含可复制文本层的 PDF**（纯扫描图片件会直接返回 `E_PDF_NO_TEXT_LAYER` 并提示先做 OCR）；复杂跨行合并单元格建议导出后人工复核。若从 Git 源码或 `.tgz` 离线安装，请先在仓库目录执行 `pnpm install && pnpm build`。
 
 卸载命令：`dsh plugin --profile web remove dsh-pdf-table`。
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -85,7 +90,7 @@ node samples/quickstart/run.mjs --check
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 运行时依赖 | `pdfjs-dist 5.4.394` |
 | 平台 | 所有支持 DSH 的桌面与服务器环境（纯 ESM） |
