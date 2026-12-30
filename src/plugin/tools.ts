@@ -50,6 +50,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value: PdfInspection) => text(`PDF ${value.pages} page(s), ${value.total_chars} text chars, text layer ${value.has_text_layer ? 'yes' : 'no'}`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       return inspectPdf(await checkedInput(args.path), maxPages)
     },
@@ -84,6 +85,7 @@ export function createTools(deps: ToolDeps) {
       },
       render: (_args, value: { tables: PdfTable[]; rows: number }) => text(`PDF tables: ${value.tables.length} page(s), ${value.rows} table row(s)`),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const pdf = await openPdf(await checkedInput(args.path), maxPages)
       try {

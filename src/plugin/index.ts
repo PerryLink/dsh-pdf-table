@@ -27,6 +27,8 @@ export function resolveMaxPages(env: NodeJS.ProcessEnv = process.env): number {
 }
 
 export async function apply(ctx: Context): Promise<void> {
+  const fiber = (ctx as { fiber?: { isDisposed?: boolean; signal?: AbortSignal } }).fiber
+  if (fiber?.isDisposed || fiber?.signal?.aborted) return
   const registerTools = () => {
     const disposers = createTools({ baseDir: resolveBaseDir(), inputRoots: resolveInputRoots(), maxPages: resolveMaxPages() }).map((tool) => ctx.tools.register(tool))
     return () => {
